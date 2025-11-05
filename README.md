@@ -1,6 +1,6 @@
 # AetherSpace: Illustrative Avatar Demo
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/raymondhocc/Aetherspace-20251105-111133)
 
 AetherSpace is a whimsical and visually captivating web application that demonstrates real-time avatar interaction using the LiveKit framework. Users can join virtual rooms where they are represented by charming, illustrative avatars. These avatars come to life by reacting to the user's voice, with their mouths animating whenever they speak.
 
@@ -88,7 +88,7 @@ The application will be available at `http://localhost:3000`.
 
 This project is designed for seamless deployment to Cloudflare Pages and Workers.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/raymondhocc/Aetherspace-20251105-111133)
 
 ### Manual Deployment Steps
 
