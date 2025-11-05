@@ -77,7 +77,10 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add livekit-client@^2.1.0",
+    "bun add livekit-server-sdk@^2.1.0"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
