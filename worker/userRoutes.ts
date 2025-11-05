@@ -38,7 +38,7 @@ export function coreRoutes(app: Hono<{ Bindings: Env }>) {
         }
     });
 }
-export function userRoutes(app: Hono<{ Bindings: AppEnv }>) {
+export function userRoutes(app: Hono<{ Bindings: Env }>) {
     /**
      * LiveKit Token Generation Endpoint
      * POST /api/livekit/token
@@ -52,7 +52,7 @@ export function userRoutes(app: Hono<{ Bindings: AppEnv }>) {
         })),
         async (c) => {
             const { roomName, participantName } = c.req.valid('json');
-            const { LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEKIT_WS_URL } = c.env;
+            const { LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEKIT_WS_URL } = c.env as AppEnv;
             if (!LIVEKIT_API_KEY || !LIVEKIT_API_SECRET || !LIVEKIT_WS_URL) {
                 console.error('LiveKit environment variables are not set.');
                 return c.json({ success: false, error: 'Server configuration error.' }, 500);

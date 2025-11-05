@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { LocalParticipant, RemoteParticipant, ParticipantEvent } from 'livekit-client';
+import { LocalParticipant, RemoteParticipant, ParticipantEvent, Track } from 'livekit-client';
 import { motion } from 'framer-motion';
 import { Avatar } from './Avatar';
 type ParticipantProps = {
@@ -7,20 +7,27 @@ type ParticipantProps = {
 };
 export function Participant({ participant }: ParticipantProps) {
   const [isSpeaking, setIsSpeaking] = useState(participant.isSpeaking);
-  const [isMuted, setIsMuted] = useState(participant.isMicrophoneMuted);
+  const [isMuted, setIsMuted] = useState(!participant.isMicrophoneEnabled);
   useEffect(() => {
     const handleSpeakingChange = (speaking: boolean) => setIsSpeaking(speaking);
-    const handleMutedChange = (muted: boolean) => setIsMuted(muted);
+    const handleMuteChange = (track?: Track) => {
+      // The TrackMuted/TrackUnmuted events are for the participant's tracks.
+      // We check if it's an audio track to update the mute state.
+      if (track && track.kind !== Track.Kind.Audio) {
+        return;
+      }
+      setIsMuted(!participant.isMicrophoneEnabled);
+    };
     participant.on(ParticipantEvent.IsSpeakingChanged, handleSpeakingChange);
-    participant.on(ParticipantEvent.IsMicrophoneMuted, () => handleMutedChange(true));
-    participant.on(ParticipantEvent.MicrophoneUnmuted, () => handleMutedChange(false));
+    participant.on(ParticipantEvent.TrackMuted, handleMuteChange);
+    participant.on(ParticipantEvent.TrackUnmuted, handleMuteChange);
     // Set initial state
     setIsSpeaking(participant.isSpeaking);
-    setIsMuted(participant.isMicrophoneMuted);
+    setIsMuted(!participant.isMicrophoneEnabled);
     return () => {
       participant.off(ParticipantEvent.IsSpeakingChanged, handleSpeakingChange);
-      participant.off(ParticipantEvent.IsMicrophoneMuted, () => handleMutedChange(true));
-      participant.off(ParticipantEvent.MicrophoneUnmuted, () => handleMutedChange(false));
+      participant.off(ParticipantEvent.TrackMuted, handleMuteChange);
+      participant.off(ParticipantEvent.TrackUnmuted, handleMuteChange);
     };
   }, [participant]);
   const isLocal = participant instanceof LocalParticipant;
@@ -34,7 +41,7 @@ export function Participant({ participant }: ParticipantProps) {
       className="flex flex-col items-center gap-4"
     >
       <div className="relative">
-        {/* ✅ LOGIC FIX: Pass a single boolean to control all speaking animations */}
+        {/* �� LOGIC FIX: Pass a single boolean to control all speaking animations */}
         <Avatar isSpeaking={showSpeakingIndicator} isMuted={isMuted} />
         {isLocal && (
           <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full shadow-md">

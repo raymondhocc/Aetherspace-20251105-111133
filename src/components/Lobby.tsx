@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 export function Lobby() {
   const [name, setName] = useState('');
-  const [room, setRoom] = useState('');
+  const [room, setRoom] = useState('avatar');
   const [isLoading, setIsLoading] = useState(false);
   const setConnectionDetails = useAppStore(s => s.setConnectionDetails);
   const handleSubmit = async (e: React.FormEvent) => {
@@ -107,7 +107,7 @@ export function Lobby() {
         </Card>
       </motion.div>
       <footer className="absolute bottom-4 text-center text-muted-foreground/80 text-sm">
-        <p>Built with ���️ at Cloudflare</p>
+        <p>Built with ❤��� at Cloudflare</p>
       </footer>
     </div>
   );
