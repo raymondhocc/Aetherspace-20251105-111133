@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Room as LiveKitRoom, RoomEvent, LocalParticipant, RemoteParticipant } from 'livekit-client';
+import { Room as LiveKitRoom, RoomEvent, LocalParticipant, RemoteParticipant, ParticipantEvent } from 'livekit-client';
 import { useAppStore } from '@/lib/store';
 import { Participant } from './Participant';
 import { Button } from './ui/button';
 import { Mic, MicOff, PhoneOff } from 'lucide-react';
 import { toast } from 'sonner';
 export function Room() {
-  // ✅ CRITICAL FIX: Select primitives individually to prevent infinite loops.
-  const token = useAppStore(s => s.token);
-  const wsUrl = useAppStore(s => s.wsUrl);
-  const roomName = useAppStore(s => s.roomName);
-  const setConnected = useAppStore(s => s.setConnected);
-  const disconnect = useAppStore(s => s.disconnect);
+  const { token, wsUrl, roomName, setConnected, disconnect } = useAppStore(s => ({
+    token: s.token,
+    wsUrl: s.wsUrl,
+    roomName: s.roomName,
+    setConnected: s.setConnected,
+    disconnect: s.disconnect,
+  }));
   const [room, setRoom] = useState<LiveKitRoom | null>(null);
   const [participants, setParticipants] = useState<Map<string, LocalParticipant | RemoteParticipant>>(new Map());
   const [isMuted, setIsMuted] = useState(false);
@@ -31,7 +32,6 @@ export function Room() {
         newRoom.on(RoomEvent.ParticipantDisconnected, handleParticipantChange);
         newRoom.on(RoomEvent.Disconnected, handleDisconnect);
         handleParticipantChange(); // Initial population
-        // Enable microphone by default
         await newRoom.localParticipant.setMicrophoneEnabled(true);
         setIsMuted(false);
       } catch (error) {
@@ -60,7 +60,7 @@ export function Room() {
     if (room) {
       await room.disconnect();
     }
-    // disconnect() is called by the 'Disconnected' event listener, so no need to call it here.
+    disconnect();
   };
   const toggleMute = async () => {
     if (room && room.localParticipant) {
@@ -74,7 +74,7 @@ export function Room() {
       <header className="p-4 text-center">
         <h1 className="font-display text-4xl font-bold text-gray-800 dark:text-gray-200">{roomName}</h1>
       </header>
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="flex-1 p-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
           {Array.from(participants.values()).map((p) => (
             <Participant key={p.sid} participant={p} />

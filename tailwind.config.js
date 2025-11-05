@@ -14,7 +14,7 @@ export default {
   				'sans-serif'
   			],
   			display: [
-  				'Cal Sans',
+  				'Fredericka the Great',
   				'Inter',
   				'system-ui',
   				'sans-serif'
