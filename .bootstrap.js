@@ -79,7 +79,8 @@ function updateWranglerJsonc() {
 function runSetupCommands() {
     const commands = [
     "bun add livekit-client@^2.1.0",
-    "bun add livekit-server-sdk@^2.1.0"
+    "bun add livekit-server-sdk@^2.1.0",
+    "bun install livekit-client livekit-server-sdk zod"
 ];
     
     if (commands.length === 0) {
